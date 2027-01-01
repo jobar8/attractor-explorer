@@ -16,7 +16,7 @@ from param import concrete_descendents
 
 from attractor_explorer.maths import trajectory
 
-# ruff: file-ignore[unused-static-method-argument]
+# ruff: file-ignore[unused-static-method-parameter]
 
 RNG = np.random.default_rng(42)
 
@@ -72,7 +72,7 @@ class Clifford(FourParamAttractor):
 
     @staticmethod
     @jit(cache=True)
-    def fn(x, y, a, b, c, d, *o):  # ty: ignore[invalid-attribute-override]
+    def fn(x, y, a, b, c, d, *o):  # ty: ignore[incompatible-attribute-override]
         return sin(a * y) + c * cos(a * x), sin(b * x) + d * cos(b * y)
 
 
@@ -81,7 +81,7 @@ class DeJong(FourParamAttractor):
 
     @staticmethod
     @jit(cache=True)
-    def fn(x, y, a, b, c, d, *o):  # ty: ignore[invalid-attribute-override]
+    def fn(x, y, a, b, c, d, *o):  # ty: ignore[incompatible-attribute-override]
         return sin(a * y) - cos(b * x), sin(c * x) - cos(d * y)
 
 
@@ -90,7 +90,7 @@ class Svensson(FourParamAttractor):
 
     @staticmethod
     @jit(cache=True)
-    def fn(x, y, a, b, c, d, *o):  # ty: ignore[invalid-attribute-override]
+    def fn(x, y, a, b, c, d, *o):  # ty: ignore[incompatible-attribute-override]
         return d * sin(a * x) - sin(b * y), c * cos(a * x) + cos(b * y)
 
 
@@ -102,7 +102,7 @@ class FractalDream(FourParamAttractor):
 
     @staticmethod
     @jit(cache=True)
-    def fn(x, y, a, b, c, d, *o):  # ty: ignore[invalid-attribute-override]
+    def fn(x, y, a, b, c, d, *o):  # ty: ignore[incompatible-attribute-override]
         return sin(b * y) + c * sin(b * x), sin(a * x) + d * sin(a * y)
 
 
@@ -120,7 +120,7 @@ class Bedhead(Attractor):
     def fn(x, y, a, b, *o):
         return y * sin(x * y / b) + cos(a * x - y), x + sin(y) / b
 
-    def __call__(self, n):  # ty: ignore[invalid-method-override]
+    def __call__(self, n):  # ty: ignore[incompatible-method-override]
         # Avoid interactive divide-by-zero errors for b
         epsilon = 3 * np.finfo(float).eps
         if -epsilon < float(self.b) < epsilon:
@@ -137,7 +137,7 @@ class Hopalong1(Attractor):
 
     @staticmethod
     @jit(cache=True)
-    def fn(x, y, a, b, c, *o):  # ty: ignore[invalid-attribute-override]
+    def fn(x, y, a, b, c, *o):  # ty: ignore[incompatible-attribute-override]
         return y - sqrt(fabs(b * x - c)) * np.sign(x), a - x
 
 
@@ -172,7 +172,7 @@ class GumowskiMira(Attractor):
 
     @staticmethod
     @jit(cache=True)
-    def fn(x, y, a, b, mu, *o):  # ty: ignore[invalid-attribute-override]
+    def fn(x, y, a, b, mu, *o):  # ty: ignore[incompatible-attribute-override]
         xn = y + a * (1 - b * y**2) * y + g_func(x, mu)
         yn = -x + g_func(xn, mu)
         return xn, yn
@@ -188,7 +188,7 @@ class SymmetricIcon(Attractor):
 
     @staticmethod
     @jit(cache=True)
-    def fn(x, y, a, b, gamma, omega, lambda_, degree, *o):  # ty: ignore[invalid-attribute-override]
+    def fn(x, y, a, b, gamma, omega, lambda_, degree, *o):  # ty: ignore[incompatible-attribute-override]
         zzbar = x * x + y * y
         p = a * zzbar + lambda_
         zreal, zimag = x, y

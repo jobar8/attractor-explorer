@@ -2,8 +2,6 @@
 
 ![Attractor Explorer Screenshot](docs/source/_static/assets/images/explorer_screenshot.png)
 
-<br>
-
 [![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/downloads/release/python-3130/)
@@ -14,34 +12,27 @@
 
 -----
 
-**Table of Contents**
-
-- [Attractor Explorer](#attractor-explorer)
-  - [Overview](#overview)
-  - [Installation](#installation)
-  - [Usage](#usage)
-  - [Code](#code)
-  - [License](#license)
-
 ## Overview
 
 I have always been fascinated by [patterns](https://en.wikipedia.org/wiki/Pattern), [fractals](https://en.wikipedia.org/wiki/Fractal)
 and [attractors](https://en.wikipedia.org/wiki/Attractor).
-So when attractors display a particular pattern with a fractal structure, the so-called [strange attractors](https://en.wikipedia.org/wiki/Attractor#Strange_attractor), I tend to be even more *attracted* to them. 
+So when attractors display a particular pattern with a fractal structure, the so-called [strange attractors](https://en.wikipedia.org/wiki/Attractor#Strange_attractor),
+I tend to be even more *attracted* to them.
 
 It turns out I am not the only one interested in those strange mathematical objects and one of the most effective
 ways to explore various types of attractors and their parameters
-is to use the `attractors_panel` [interactive dashboard](https://examples.holoviz.org/gallery/attractors/attractors_panel.html) developed a
-few years ago by the nice people of [HoloViz](https://holoviz.org/). The dashboard is powered
-by [panel](https://panel.holoviz.org/) and makes heavy use of [numba](https://numba.pydata.org/)
+is to use the [Strange Attractors App](https://examples.holoviz.org/gallery/attractors/attractors_panel.html) developed a
+few years ago by the nice people of [HoloViz](https://holoviz.org/).
+The dashboard is powered by [panel](https://panel.holoviz.org/) and makes heavy use of [numba](https://numba.pydata.org/)
 and [Datashader](https://datashader.org) to speed up calculations and rendering.
 
 This project, *Attractor Explorer*, has two objectives:
-- to provide an updated version of the original dashboard
+
+- to provide an updated version of the original *holoviz* dashboard
 - to provide a new dashboard that allows users to animate the plots by automatically varying parameters within a certain range
 
 My contribution has first consisted in re-organising the original code into a proper Python package, with unit tests
-and documentation. 
+and documentation.
 
 ## Installation
 
@@ -64,11 +55,9 @@ uv run panel serve src/attractor_explorer/attractors_explorer.py
 
 This would also start the dashboard (see below).
 
-
 ## Usage
 
-Two `panel` webapps or "dashboards" are available. The first one is a modified version of `attractors_panel` and
-it can be launched with:
+My modified version of the `Strange Attractors App` can be launched with:
 
 ```sh
 panel serve src/attractor_explorer/attractors_explorer.py
@@ -76,7 +65,6 @@ panel serve src/attractor_explorer/attractors_explorer.py
 
 It should work similarly to the original one: select the type of attractor, the resolution (the number of points
 calculated), and then use the cursors to play with the parameters.
-
 
 ## Code
 
