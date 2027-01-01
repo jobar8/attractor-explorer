@@ -116,14 +116,14 @@ class AttractorsExplorer(pn.viewable.Viewer):
         a = self.param_sets.get_attractor(*self.param_sets.example)
         if a is not self.attractor_type:
             self.param.update(attractor_type=a)
-            self.colormap.value = colormaps[self.param_sets.example[1]]  # type: ignore
+            self.colormap.value = colormaps[self.param_sets.example[1]]
 
 
 ats = AttractorsExplorer(name='Attractors Explorer')
 ats.param_sets.current = lambda: ats.attractor_type
 
 
-def _callback(event):  # ruff: ignore[unused-function-argument]
+def _callback(event):  # ruff: ignore[unused-function-parameter]
     template.open_modal()
 
 
@@ -209,7 +209,7 @@ class ImageSaver(pn.viewable.Viewer):
         output_path = Path(self.output_folder) / self.output_filename
         try:
             save_image(next(img), output_path, color=self.background_color)
-        except Exception as err:  # ruff: ignore[blind-except]
+        except Exception as err:  # ruff: ignore[catch-exception-or-base-exception]
             pn.state.notifications.error(f'Error: {err}', duration=0)  # type: ignore
         else:
             msg = f'The image has been saved to {output_path}'

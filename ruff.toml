@@ -34,13 +34,13 @@ ignore = [
   "boolean-positional-value-in-call",
   # Ignore checks for possible passwords
   "hardcoded-password-string",
-  "hardcoded-password-func-arg",
-  "hardcoded-password-default",
+  "hardcoded-password-argument",
+  "hardcoded-password-parameter-default",
   # Ignore complexity
   "complex-structure",
   "too-many-return-statements",
   "too-many-branches",
-  "too-many-arguments",
+  "too-many-parameters",
   "too-many-statements",
 ]
 exclude = ["*.ipynb"]
@@ -54,7 +54,7 @@ unfixable = [
 
 [lint.per-file-ignores]
 # Ignore `E402` (import violations) in all `__init__.py` files, and in selected subdirectories.
-"__init__.py" = ["module-import-not-at-top-of-file", "undefined-local-with-import-star", "undefined-local-with-import-star-usage"]
+"__init__.py" = ["module-import-not-at-top-of-file", "star-import", "possibly-undefined-name-with-star-import"]
 "**/{tests,docs,tools}/*" = ["module-import-not-at-top-of-file", "magic-value-comparison", "assert", "relative-imports", "float-equality-comparison"]
 
 [lint.pylint]
