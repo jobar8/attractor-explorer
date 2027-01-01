@@ -22,7 +22,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: uv sync --group ci
+        run: uv sync --extra ci
 
       - name: Run ruff check
         run: uv run ruff check .
@@ -50,7 +50,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: uv sync --group ci
+        run: uv sync --extra ci
 
       - name: Run tests
         run: uv run pytest
