@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Joseph Barraud", email = "joseph.barraud@gmail.com" }]
 keywords = []
-version = "0.4.0"
+version = "0.4.1"
 classifiers = [
   "Development Status :: 4 - Beta",
   "Programming Language :: Python",
